@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#153e40;font:17px/1.5 system-ui}main,header,footer{width:min(920px,92%);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding:24px 0;border-bottom:1px solid #cad6ce}strong{letter-spacing:3px}small,footer{font-size:14px;color:#476360}h1,h2{font:normal clamp(39px,6vw,64px)/1.07 Georgia;letter-spacing:-.035em;margin:16px 0}h2{font-size:33px}main{padding:44px 0}section{background:white;border:1px solid #d5ded6;border-radius:20px;padding:22px;margin-top:24px;box-shadow:0 6px 24px #18493508}textarea,input{font:inherit;width:100%;padding:12px;border:1px solid #adc2ba;border-radius:12px;color:inherit}#q{font-size:20px;border:0;resize:vertical;min-height:120px;padding:6px}button,a{font:inherit;font-size:15px;cursor:pointer;background:transparent;color:inherit;border:1px solid #9db9af;border-radius:24px;padding:10px 17px;text-decoration:none;display:inline-block}button:hover,a:hover{background:#dceee5}.action{background:#106258;color:white;border:0;padding:14px 24px}.action:hover{background:#144340}footer{border-top:1px solid #cad6ce;padding:22px 0}#out{background:#e2f0e9}p{max-width:74ch}label{display:block;margin:14px 0}svg{vertical-align:middle;margin-right:10px}:focus-visible{outline:3px solid #b2572b;outline-offset:3px}
 #out{overflow-wrap:anywhere}button:disabled{opacity:.55}@media(max-width:520px){section{padding:14px}main{padding:22px 0}h2{font-size:28px}}#directory{margin-top:16px;width:100%;padding:14px}
 .fiche{border-top:1px solid #aac9bc;padding-top:20px;margin-top:22px}.fiche:first-of-type{border-top:0;margin-top:8px;padding-top:4px}.fiche h3{margin:0 0 4px;font:normal 24px/1.2 Georgia}.nom{color:#476360;font-size:14px;margin:0 0 10px}.fiche dl{margin:10px 0 14px;display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:6px 16px}.fiche dt{font-size:14px;color:#476360}.fiche dd{margin:0}.liens{display:flex;gap:10px;flex-wrap:wrap}.avis{margin:10px 0 0;padding:10px 14px;background:#fff6e8;border-left:4px solid #b2572b;border-radius:8px;font-size:15px}#filtre{margin:6px 0 4px}#parUtil{margin-top:16px;background:white;border:1px solid #d5ded6;border-radius:20px;padding:14px 22px}#parUtil label{margin:0 0 8px;font-size:15px;color:#476360}#util{font:inherit;width:100%;padding:12px;border:1px solid #adc2ba;border-radius:12px;color:inherit;background:#fff}@media(max-width:560px){.fiche dl{grid-template-columns:1fr}.fiche dd{margin-bottom:8px}}</style>
-<header><strong><svg width="38" height="38" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#125c54"/><path fill="#ffc680" d="M31 8L24 24 9 32 16 16Z"/><circle cx="20" cy="20" r="3" fill="white"/></svg>ODECOLIA</strong><small>Boussole · V2.8.2</small></header>
+<header><strong><svg width="38" height="38" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#125c54"/><path fill="#ffc680" d="M31 8L24 24 9 32 16 16Z"/><circle cx="20" cy="20" r="3" fill="white"/></svg>ODECOLIA</strong><small>Boussole · V2.9</small></header>
 <main><small>ÉDUCATION ET FORMATION</small>
 <h1>Que souhaitez-vous faire ?</h1>
 <p>Décrivez votre besoin en quelques mots.</p>
@@ -26,6 +26,19 @@ function prepare(l){for(const a of l){a.bag=new Set(words([a.intitule,a.input,a.
 function show(title){out.hidden=false;out.replaceChildren();let h=document.createElement('h2');h.textContent=title;out.append(h);out.focus({preventScroll:true});requestAnimationFrame(()=>out.scrollIntoView({block:'nearest'}))}
 function para(s,el){let p=document.createElement('p');p.textContent=s;(el||out).append(p);return p}
 function phrase(list,bag){return String(list||'').split('|').some(p=>{let ws=words(p);return ws.length&&ws.every(w=>bag.has(w))})}
+function sigle(a){return String(a.id||'').split('-').slice(2).join('-')}
+function parNom(raw){
+ const f=fold(raw),toks=String(raw).split(/[^A-Za-z0-9À-ÿ-]+/).filter(Boolean),seul=f.split(' ').filter(w=>w!='odecolia'&&w!='agent'&&w!='l'&&w!='le'),ws=words(raw),res=[]
+ for(const a of agents){
+  const sg=sigle(a),fs=fold(sg),code=fold(a.id),court=code.replace(/^odecolia /,''),plug=fold(String(a.nom||'').replace(/_\d+(\.\d+)*$/,''))
+  let r=0
+  if((' '+f+' ').includes(' '+code+' ')||(' '+f+' ').includes(' '+court+' ')||(plug.startsWith('odecolia ')&&(' '+f+' ').includes(' '+plug+' ')))r=3
+  else if(fs&&(seul.join(' ')===fs||toks.includes(sg)||new RegExp('\\bagents? '+fs.replace(/ /g,'\\s')+'\\b').test(f)))r=3
+  else{const fi=fold(a.intitule);if(fi&&(f===fi||(f.split(" ").length>=2&&f.length>=8&&(' '+fi+' ').includes(' '+f+' '))))r=f===fi?2:1}
+  if(r)res.push({a,r})
+ }
+ return res.sort((x,y)=>y.r-x.r).map(x=>x.a)
+}
 function orient(){
  toggleLabel(false)
  let s=fold(q.value)
@@ -40,7 +53,8 @@ function orient(){
  }).filter(Boolean).sort((x,y)=>y.score-x.score)
  if(/\b(inviter|invitation|convocation|traduire|courrier|reformuler)\b/.test(s)||/\b(corrige\w*|relire|relis|verifie\w*) .{0,40}orthographe\b/.test(s))scored=[]
  if(scored.some(x=>x.score>=10))scored=scored.filter(x=>x.score>=10)
- let hits=scored.slice(0,5).map(x=>x.a)
+ const noms=parNom(q.value)
+ let hits=noms.concat(scored.map(x=>x.a).filter(a=>!noms.includes(a))).slice(0,Math.max(5,noms.length))
  if(!hits.length){
   show('Aucun agent disponible pour cette demande')
   para('Vous pouvez reformuler votre besoin, consulter l’annuaire, ou poser directement votre question à votre IA habituelle.')
@@ -60,7 +74,7 @@ directory.onclick=()=>{
  let count=para('');count.id='compte'
  let box=document.createElement('div');box.id='liste';out.append(box)
  let all=[...agents].sort((a,b)=>a.intitule.localeCompare(b.intitule,'fr'))
- function draw(){let t=fold(f.value),l=t?all.filter(a=>fold([a.intitule,a.nom,a.input,a.cadre,a.utilisateur].join(' ')).includes(t)):all;box.replaceChildren();renderAgents(l,box);count.textContent=l.length+(l.length>1?' agents':' agent')}
+ function draw(){let t=fold(f.value),l=t?all.filter(a=>fold([a.id,a.intitule,a.nom,a.input,a.cadre,a.utilisateur].join(' ')).includes(t)):all;box.replaceChildren();renderAgents(l,box);count.textContent=l.length+(l.length>1?' agents':' agent')}
  f.oninput=draw;draw()
 }
 function telecharger(u){const m=String(u).match(/\/file\/d\/([\w-]+)/);return m?'https://drive.google.com/uc?export=download&id='+m[1]:u}
