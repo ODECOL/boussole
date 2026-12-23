@@ -2,14 +2,15 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#153e40;font:17px/1.5 system-ui}main,header,footer{width:min(920px,92%);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding:24px 0;border-bottom:1px solid #cad6ce}strong{letter-spacing:3px}small,footer{font-size:14px;color:#476360}h1,h2{font:normal clamp(39px,6vw,64px)/1.07 Georgia;letter-spacing:-.035em;margin:16px 0}h2{font-size:33px}main{padding:44px 0}section{background:white;border:1px solid #d5ded6;border-radius:20px;padding:22px;margin-top:24px;box-shadow:0 6px 24px #18493508}textarea,input{font:inherit;width:100%;padding:12px;border:1px solid #adc2ba;border-radius:12px;color:inherit}#q{font-size:20px;border:0;resize:vertical;min-height:120px;padding:6px}button,a{font:inherit;font-size:15px;cursor:pointer;background:transparent;color:inherit;border:1px solid #9db9af;border-radius:24px;padding:10px 17px;text-decoration:none;display:inline-block}button:hover,a:hover{background:#dceee5}.action{background:#106258;color:white;border:0;padding:14px 24px}.action:hover{background:#144340}footer{border-top:1px solid #cad6ce;padding:22px 0}#out{background:#e2f0e9}p{max-width:74ch}label{display:block;margin:14px 0}svg{vertical-align:middle;margin-right:10px}:focus-visible{outline:3px solid #b2572b;outline-offset:3px}
 #out{overflow-wrap:anywhere}button:disabled{opacity:.55}@media(max-width:520px){section{padding:14px}main{padding:22px 0}h2{font-size:28px}}#directory{margin-top:16px;width:100%;padding:14px}
-.fiche{border-top:1px solid #aac9bc;padding-top:20px;margin-top:22px}.fiche:first-of-type{border-top:0;margin-top:8px;padding-top:4px}.fiche h3{margin:0 0 4px;font:normal 24px/1.2 Georgia}.nom{color:#476360;font-size:14px;margin:0 0 10px}.fiche dl{margin:10px 0 14px;display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:6px 16px}.fiche dt{font-size:14px;color:#476360}.fiche dd{margin:0}.liens{display:flex;gap:10px;flex-wrap:wrap}.avis{margin:10px 0 0;padding:10px 14px;background:#fff6e8;border-left:4px solid #b2572b;border-radius:8px;font-size:15px}#filtre{margin:6px 0 4px}#parUtil{margin-top:16px;background:white;border:1px solid #d5ded6;border-radius:20px;padding:14px 22px}#parUtil label{margin:0 0 8px;font-size:15px;color:#476360}#util{font:inherit;width:100%;padding:12px;border:1px solid #adc2ba;border-radius:12px;color:inherit;background:#fff}@media(max-width:560px){.fiche dl{grid-template-columns:1fr}.fiche dd{margin-bottom:8px}}</style>
-<header><strong><svg width="38" height="38" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#125c54"/><path fill="#ffc680" d="M31 8L24 24 9 32 16 16Z"/><circle cx="20" cy="20" r="3" fill="white"/></svg>ODECOLIA</strong><small>Boussole · V2.12</small></header>
+.fiche{border-top:1px solid #aac9bc;padding-top:20px;margin-top:22px}.fiche:first-of-type{border-top:0;margin-top:8px;padding-top:4px}.fiche h3{margin:0 0 4px;font:normal 24px/1.2 Georgia}.nom{color:#476360;font-size:14px;margin:0 0 10px}.fiche dl{margin:10px 0 14px;display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:6px 16px}.fiche dt{font-size:14px;color:#476360}.fiche dd{margin:0}.liens{display:flex;gap:10px;flex-wrap:wrap}.avis{margin:10px 0 0;padding:10px 14px;background:#fff6e8;border-left:4px solid #b2572b;border-radius:8px;font-size:15px}#filtre{margin:6px 0 4px}#parUtil{margin-top:16px;background:white;border:1px solid #d5ded6;border-radius:20px;padding:14px 22px}#parUtil label{margin:0 0 8px;font-size:15px;color:#476360}#util{font:inherit;width:100%;padding:12px;border:1px solid #adc2ba;border-radius:12px;color:inherit;background:#fff}@media(max-width:560px){.fiche dl{grid-template-columns:1fr}.fiche dd{margin-bottom:8px}}.pourquoi{margin:12px 0;padding:10px 14px;background:#fff;border-left:4px solid #106258;border-radius:8px}.message{margin-top:14px;background:#fff;border:1px solid #adc2ba;border-radius:12px;padding:10px 14px}.message summary{cursor:pointer;color:#106258;font-weight:600}.message textarea{min-height:250px;margin:10px 0;font-size:15px}.suite{margin-top:22px}.hesite{border-top:1px solid #aac9bc;margin-top:26px;padding-top:18px}.hesite h3{margin:0 0 6px;font:normal 24px/1.2 Georgia}.adhesion{background:#fff6e8;border-left:4px solid #b2572b;border-radius:8px;padding:12px 16px;margin-top:16px}.adhesion p{margin:0 0 10px}</style>
+<header><strong><svg width="38" height="38" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#125c54"/><path fill="#ffc680" d="M31 8L24 24 9 32 16 16Z"/><circle cx="20" cy="20" r="3" fill="white"/></svg>ODECOLIA</strong><small>Boussole · V2.13d essai</small></header>
 <main><small>ÉDUCATION ET FORMATION</small>
 <h1>Que souhaitez-vous faire ?</h1>
 <p>Décrivez votre besoin en quelques mots.</p>
 <section><textarea disabled id="q" aria-label="Votre besoin" placeholder="Par exemple, j’ai transcrit un conseil des maîtres. Comment savoir si l’équipe a vraiment pris une décision ?" maxlength="4000"></textarea><div class="row"><small>Évitez les noms et les données personnelles.</small><button class="action" id="go" disabled>Trouver un agent</button></div></section>
 <button id="directory" disabled aria-expanded="false" aria-controls="out">Consulter l’annuaire des agents disponibles</button>
 <div id="parUtil"><label for="util">Rechercher par utilisateur / expérimentateur</label><select id="util" disabled><option value="">Choisir dans la liste…</option></select></div>
+<div id="rappel" role="status"></div>
 <section id="out" hidden tabindex="-1" aria-live="polite"></section>
 </main><footer><span>Od’ecol International · A2iE</span><span><span id="status">Chargement du catalogue…</span></span></footer>
 <script>
@@ -55,14 +56,26 @@ function orient(){
  if(/\b(inviter|invitation|convocation|traduire|courrier|reformuler)\b/.test(s)||/\b(corrige\w*|relire|relis|verifie\w*) .{0,40}orthographe\b/.test(s))scored=[]
  if(scored.some(x=>x.score>=10))scored=scored.filter(x=>x.score>=10)
  const noms=parNom(q.value)
+ const demande=q.value.trim()
  let hits=noms.concat(scored.map(x=>x.a).filter(a=>!noms.includes(a))).slice(0,Math.max(5,noms.length))
  if(!hits.length){
   show('Aucun agent disponible pour cette demande')
   para('Vous pouvez reformuler votre besoin, consulter l’annuaire, ou poser directement votre question à votre IA habituelle.')
+  para('Pour reformuler, dites en une phrase ce que vous avez déjà (une transcription, des résultats, une question…) et ce que vous voulez comprendre ou produire.')
+  hesite(demande)
   return
  }
- show(hits.length===1?'Un agent proposé':hits.length+' agents proposés')
- renderAgents(hits)
+ const premiers=hits.slice(0,3),autres=hits.slice(3)
+ show(premiers.length===1?'Un agent proposé':premiers.length+' agents proposés')
+ if(premiers.length>1)para('Pour choisir, demandez-vous : de quoi est-ce que je dispose déjà ? Qu’est-ce que je veux comprendre ou produire ?')
+ const ctx={demande,bag,noms}
+ renderAgents(premiers,out,ctx)
+ if(autres.length){
+  const b=document.createElement('button');b.className='suite';b.textContent=autres.length>1?'Voir '+autres.length+' autres agents possibles':'Voir un autre agent possible'
+  const box=document.createElement('div');b.onclick=()=>{b.remove();renderAgents(autres,box,ctx);const t=box.querySelector('h3');t.tabIndex=-1;t.focus()}
+  out.append(b,box)
+ }
+ hesite(demande)
 }
 const directory=$('directory'),initialLabel=directory.textContent
 function toggleLabel(open){directory.textContent=open?'Fermer l’annuaire':initialLabel;directory.setAttribute('aria-expanded',String(open))}
@@ -80,20 +93,69 @@ directory.onclick=()=>{
 }
 function telecharger(u){const m=String(u).match(/\/file\/d\/([\w-]+)/);return m?'https://drive.google.com/uc?export=download&id='+m[1]:u}
 function row(dl,k,v){let t=document.createElement('dt');t.textContent=k;let d=document.createElement('dd');d.textContent=v;dl.append(t,d)}
-function renderAgents(hits,target){
+const ADHESION='https://www.helloasso.com/associations/association-od-ecol/adhesions/adhesion-association-od-ecol-international-loi-1901',SEUIL=3
+let memoire={agents:[],adherent:false}
+try{const m=JSON.parse(localStorage.getItem('odecolia-boussole'));if(m&&Array.isArray(m.agents))memoire={agents:m.agents,adherent:m.adherent===true}}catch(e){}
+function garder(){try{localStorage.setItem('odecolia-boussole',JSON.stringify(memoire))}catch(e){}}
+function compter(a,pres){if(!memoire.agents.includes(a.id)){memoire.agents.push(a.id);garder()}rappeler(pres)}
+function rappeler(pres){
+ document.querySelectorAll('.adhesion').forEach(e=>e.remove())
+ if(memoire.adherent||memoire.agents.length<SEUIL)return
+ const d=document.createElement('div');d.className='adhesion'
+ para('Vous avez téléchargé '+memoire.agents.length+' agents ODECOLIA. Leur usage est réservé aux adhérents d’Od’ecol International. Si vous n’êtes pas encore adhérent, vous pouvez nous rejoindre.',d)
+ const l=document.createElement('div');l.className='liens'
+ const a=document.createElement('a');a.className='action';a.href=ADHESION;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Adhérer à l’association'
+ const b=document.createElement('button');b.textContent='Je suis déjà adhérent';b.onclick=()=>{memoire.adherent=true;garder();rappeler()}
+ l.append(a,b);d.append(l);if(pres)pres.after(d);else $('rappel').append(d)
+}
+const ORCHESTRATEUR='./ODECOLIA_ORCHESTRATEUR_ESSAI_0.3.0.zip'
+function motifs(a,ctx){
+ if(ctx.noms.includes(a))return 'Vous avez cité cet agent ou son titre dans votre demande.'
+ const p=String(a.needs||'').split('|').map(s=>s.trim()).filter(s=>s&&phrase(s,ctx.bag)).filter((s,i,l)=>l.findIndex(t=>words(t).sort().join()===words(s).sort().join())===i)
+ if(p.length)return 'Votre demande correspond à un besoin prévu pour cet agent : '+p.slice(0,3).map(s=>'«\u00a0'+s+'\u00a0»').join(', ')+'.'
+ const vus=new Set(),mots=[]
+ for(const m of ctx.demande.split(/[^A-Za-z0-9À-ÿ]+/))for(const w of words(m))if(a.bag.has(w)&&!vus.has(w)){vus.add(w);mots.push(m.toLowerCase())}
+ return 'Rapprochement possible, à vérifier. Mots communs avec votre demande : '+mots.map(s=>'«\u00a0'+s+'\u00a0»').join(', ')+'.'
+}
+function messageDepart(a,demande){
+ return 'Je souhaite utiliser l’agent ODECOLIA « '+a.intitule+' » ('+a.id+'), que je viens d’ajouter.\n\nMa situation : '+(demande||'[décrivez votre situation en quelques phrases, sans nom de personne]')+'\n\nCe que je peux fournir : [à compléter]\nCe que cet agent attend : '+a.input+'\nCe que je veux regarder en priorité : [ma focale, à compléter]\n\nAvant de commencer, dis-moi si cet agent convient à ma demande et ce qui manque. Appuie-toi seulement sur ce que je te donne, sans juger les personnes. Pars de la focale que j’ai choisie et relève aussi ce qui est inattendu. Présente tes pistes comme des hypothèses : c’est moi qui jugerai de leur pertinence. Termine par deux questions pour poursuivre.'
+}
+function messageOrchestrateur(demande){
+ return 'Je souhaite utiliser l’orchestrateur ODECOLIA, que je viens d’ajouter.\n\nMa situation : '+(demande||'[décrivez votre situation en quelques phrases, sans nom de personne]')+'\n\nPropose-moi un à trois agents de la collection. Explique pourquoi, ce que je dois leur fournir et par lequel commencer.'
+}
+function blocMessage(texte,cible){
+ const d=document.createElement('details');d.className='message'
+ const s=document.createElement('summary');s.textContent='Message de départ à copier';d.append(s)
+ const t=document.createElement('textarea');t.value=texte;t.setAttribute('aria-label','Message de départ, modifiable');d.append(t)
+ const b=document.createElement('button');b.textContent='Copier le message'
+ const e=document.createElement('small');e.setAttribute('role','status');e.style.marginLeft='12px'
+ b.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(x){t.select();try{ok=document.execCommand('copy')}catch(y){}}e.textContent=ok?'Message copié.':'Sélectionnez le texte puis copiez-le.'}
+ d.append(b,e);para('Ajoutez d’abord le plug-in à votre IA, puis collez ce message. Retirez tout ce qui permet d’identifier une personne ou un établissement, et relisez les réponses avant de les utiliser.',d)
+ const c=document.createElement('a');c.href='https://www.odecol.org/odecolia-boussole';c.target='_blank';c.rel='noopener noreferrer';c.textContent='Lire la charte des utilisateurs';d.append(c)
+ cible.append(d)
+}
+function hesite(demande){
+ const s=document.createElement('div');s.className='hesite'
+ const h=document.createElement('h3');h.textContent='Vous hésitez encore ?';s.append(h)
+ para('L’orchestrateur connaît les fiches des 70 agents. Une fois ajouté à votre IA, il vous aide à préciser votre besoin et à choisir. Il n’analyse pas à la place des agents.',s)
+ const l=document.createElement('a');l.className='action';l.href=ORCHESTRATEUR;l.setAttribute('download','');l.textContent='Télécharger l’orchestrateur (.zip, essai)';s.append(l)
+ blocMessage(messageOrchestrateur(demande),s);out.append(s)
+}
+function renderAgents(hits,target,ctx){
  target=target||out
  for(let a of hits){
   let art=document.createElement('article');art.className='fiche'
   let h=document.createElement('h3');h.textContent=a.intitule;art.append(h)
   let n=para('Nom du plug-in : '+a.nom,art);n.className='nom'
+  if(ctx){const p=para('',art);p.className='pourquoi';const b=document.createElement('b');b.textContent='Pourquoi cet agent ? ';p.append(b,motifs(a,ctx))}
   if(a.gain)para(a.gain,art)
   let dl=document.createElement('dl')
-  row(dl,'Input principal',a.input);row(dl,'Cadre méthodologique',a.cadre);row(dl,'Utilisateur / expérimentateur',a.utilisateur)
+  row(dl,'À lui fournir',a.input);row(dl,'Cadre méthodologique',a.cadre);row(dl,'Utilisateur / expérimentateur',a.utilisateur)
   art.append(dl)
   let liens=document.createElement('div');liens.className='liens'
-  let z=document.createElement('a');z.textContent='Télécharger le plug-in (.zip)';z.href=a.zip;z.className='action zip';z.rel='noopener'
+  let z=document.createElement('a');z.textContent='Télécharger le plug-in (.zip)';z.href=a.zip;z.className='action zip';z.onclick=()=>compter(a,liens);z.rel='noopener'
   let p=document.createElement('a');p.textContent='Voir la fiche d’identité (PDF)';p.href=a.fiche;p.className='pdf';p.target='_blank';p.rel='noopener noreferrer'
-  liens.append(z,p);art.append(liens);target.append(art)
+  liens.append(z,p);art.append(liens);blocMessage(messageDepart(a,ctx?ctx.demande:''),art);target.append(art)
  }
 }
 $('go').onclick=orient
@@ -115,5 +177,6 @@ async function charger(){
  }catch(e){source=secours;origine='copie de secours'}
  agents=prepare(source);$('status').textContent=agents.length+' agents téléchargeables · Date de la dernière mise à jour : '+majD.toLocaleDateString('fr-FR')+(origine==='copie de secours'?' · copie de secours':'');directory.disabled=false;q.disabled=false;q.oninput();remplirListe()
 }
+rappeler()
 charger()
 </script></html>
